@@ -292,6 +292,10 @@ h2 { font-size: 17px; font-weight: 750; font-stretch: 108%; letter-spacing: -0.0
 .step.failed .step-ms, .step.notice { color: var(--danger); }
 .step.failed .step-bar span { background: var(--danger); }
 .step.decision, .step.notice { padding: 7px 8px; }
+.turn-error { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--danger) 45%, var(--line)); border-radius: 12px; background: #fbeceb; color: var(--danger); font-size: 14px; }
+.turn-error svg { flex: none; margin-top: 2px; }
+.turn-error strong { display: block; color: var(--ink, #14161b); font-weight: 700; }
+.turn-error p { margin: 2px 0 0; color: var(--ink, #14161b); overflow-wrap: anywhere; }
 .step.decision.deny { color: var(--ink); }
 .code-block {
   margin: 4px 8px 8px; padding: 12px; background: var(--ink); color: #e7eaf0; border-radius: 9px;

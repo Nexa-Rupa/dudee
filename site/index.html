@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dudee · AI employees that cite their facts</title>
+<meta name="description" content="Open-source AI employees for marketing, content and social media. They run on your own model keys, ask before anything risky, show a source for every fact, and publish their test scores.">
+<meta property="og:title" content="dudee · AI employees that cite their facts">
+<meta property="og:description" content="Open-source marketing, content and social staff. Every fact sourced, every playbook tested, scores published.">
+<meta property="og:image" content="team-board.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+/* Layout: a badge board. Light "credential ground", white badge stock, ink for weight, amber for what needs you. */
+:root {
+  --ground: #eef1f5; --stock: #ffffff; --sunk: #e4e8ee; --line: #d9dee7; --line-strong: #c3cad6;
+  --ink: #14161b; --ink-raised: #2a2e38; --muted: #4d5462; --faint: #5a6170;
+  --amber: #f2b33d; --amber-soft: #fdf1d6; --amber-text: #7a4f00; --hl: #f2b33d;
+  --ok: #0b7a55; --ok-soft: #dcf1e7; --danger: #b4231f; --danger-soft: #fbeceb;
+  --role-marketing: #c8402b; --role-content: #5b3ac0; --role-social: #8a4b0f; --role-calls: #0b7a55; --role-research: #2459c4;
+  --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #0f1115; --stock: #181b21; --sunk: #20242c; --line: #2b303a; --line-strong: #3a414e;
+  --ink: #eef0f4; --ink-raised: #d9dde5; --muted: #a3aab7; --faint: #8b93a1;
+  --amber-soft: #33270f; --amber-text: #f6c766; --hl: color-mix(in srgb, #f2b33d 38%, transparent); --ok: #5fd3a4; --ok-soft: #12301f; --danger: #ff8a80; --danger-soft: #3a1714;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --ground: #0f1115; --stock: #181b21; --sunk: #20242c; --line: #2b303a; --line-strong: #3a414e;
+  --ink: #eef0f4; --ink-raised: #d9dde5; --muted: #a3aab7; --faint: #8b93a1;
+  --amber-soft: #33270f; --amber-text: #f6c766; --hl: color-mix(in srgb, #f2b33d 38%, transparent); --ok: #5fd3a4; --ok-soft: #12301f; --danger: #ff8a80; --danger-soft: #3a1714;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--font); font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+h1, h2, h3 { font-family: var(--font); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-variation-settings: "wdth" 116; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-variation-settings: "wdth" 112; }
+h3 { font-size: 1.15rem; font-variation-settings: "wdth" 108; letter-spacing: -0.01em; }
+p { margin: 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.num { font-variant-numeric: tabular-nums; }
+code, kbd { font-family: var(--mono); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; font-variation-settings: "wdth" 116; letter-spacing: -0.03em; }
+.brand img { width: 28px; height: 28px; }
+.nav nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { color: var(--ink); }
+@media (max-width: 720px) { .nav nav a:not(.gh) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 10px; font: 600 15px var(--font); text-decoration: none; border: 1.5px solid var(--line-strong); background: var(--stock); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.btn:hover { border-color: var(--ink); }
+.btn.primary:hover { background: var(--ink-raised); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* hero */
+.hero { padding-block: 72px 48px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 92%, transparent 92%); }
+.hero .lede { margin-top: 22px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.install { display: flex; align-items: center; gap: 10px; margin-top: 18px; font: 14px var(--mono); color: var(--muted); }
+.install code { background: var(--stock); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; color: var(--ink); }
+.copy { border: 0; background: none; color: var(--muted); font: 600 13px var(--font); cursor: pointer; padding: 6px; border-radius: 6px; }
+.copy:hover { color: var(--ink); background: var(--sunk); }
+.proof-line { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.proof-line span::before { content: "✓"; color: var(--ok); font-weight: 800; margin-right: 6px; }
+
+/* badge (hero visual) */
+.badge { background: var(--stock); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgb(20 22 27 / 35%); }
+.badge-band { background: var(--role-content); color: #fff; display: flex; justify-content: space-between; padding: 8px 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; }
+.badge-body { padding: 18px 18px 20px; display: grid; gap: 14px; }
+.who { display: flex; gap: 12px; align-items: center; }
+.avatar { width: 44px; height: 44px; border-radius: 10px; background: var(--role-content); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+.who b { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; font-variation-settings: "wdth" 118; display: block; line-height: 1.1; }
+.who small { color: var(--muted); font-size: 13px; }
+.ledger { border: 1px solid var(--line); border-radius: 12px; background: var(--ground); padding: 12px 14px; font-size: 13.5px; }
+.ledger-title { margin: 0 0 8px; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.ledger li { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 5px 0; border-top: 1px dashed var(--line); }
+.ledger li:first-of-type { border-top: 0; }
+.ledger ul { list-style: none; margin: 0; padding: 0; }
+.src { font-family: var(--mono); font-size: 11.5px; color: var(--ok); white-space: nowrap; }
+.ask { display: flex; gap: 10px; align-items: center; background: var(--amber-soft); color: var(--amber-text); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.ask b { color: var(--ink); }
+.ask .pill { margin-left: auto; background: var(--ink); color: var(--ground); border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+
+section { padding-block: 72px; }
+.section-head { display: grid; gap: 14px; margin-bottom: 36px; max-width: 760px; }
+
+/* video */
+.video-frame { background: var(--ink); border-radius: 18px; padding: 10px; box-shadow: 0 30px 60px -30px rgb(20 22 27 / 50%); }
+.video-frame video, .video-frame img { border-radius: 10px; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.video-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* scoreboard */
+.score-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+@media (max-width: 760px) { .score-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { background: var(--stock); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.stat b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13.5px; color: var(--muted); }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+.role { background: var(--stock); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-width: 0; }
+.role .badge-band { font-size: 11px; }
+.role ul { list-style: none; margin: 0; padding: 8px 16px 14px; }
+.role li { border-top: 1px solid var(--line); padding: 10px 0; }
+.role li:first-child { border-top: 0; }
+.skill-name { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.cases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.case { font-size: 12px; font-weight: 600; border-radius: 7px; padding: 5px 10px; font-variant-numeric: tabular-nums; cursor: default; }
+.case.pass { background: var(--ok-soft); color: var(--ok); }
+.case.fail { background: var(--danger-soft); color: var(--danger); }
+.board-meta { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+.board-meta a { color: var(--ink); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.card { background: var(--stock); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card p { color: var(--muted); font-size: 15px; }
+.steps .card h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--ground); font-size: 14px; margin-right: 10px; vertical-align: 2px; }
+
+/* ledger section */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.doc { background: var(--stock); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; font-size: 14.5px; overflow-x: auto; }
+.doc pre { margin: 0; font: 13px/1.6 var(--mono); white-space: pre-wrap; }
+.doc .hl { background: var(--ok-soft); color: var(--ok); }
+.doc .bad { background: var(--danger-soft); color: var(--danger); }
+.bullets { display: grid; gap: 14px; margin-top: 22px; padding: 0; list-style: none; }
+.bullets li { padding-left: 28px; position: relative; color: var(--muted); }
+.bullets li b { color: var(--ink); }
+.bullets li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 10px; height: 10px; border-radius: 3px; background: var(--amber); }
+
+/* roles */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr; } }
+.roles .badge-band { font-size: 11px; }
+.roles .card { padding: 0; overflow: hidden; gap: 0; }
+.roles .card > div { padding: 18px 20px 20px; display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips code { font-size: 12px; background: var(--sunk); border-radius: 7px; padding: 5px 10px; }
+.also { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* compare */
+.table-wrap { overflow-x: auto; background: var(--stock); border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+tbody tr:last-child td { border-bottom: 0; }
+th.us, td.us { background: color-mix(in srgb, var(--amber-soft) 70%, transparent); }
+.y { color: var(--ok); font-weight: 700; } .n { color: var(--danger); font-weight: 700; } .p { color: var(--amber-text); font-weight: 700; }
+
+/* limits */
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .limits { grid-template-columns: 1fr; } }
+.limits .card { border-color: color-mix(in srgb, var(--danger) 35%, var(--line)); }
+.limits .card h3 { color: var(--danger); }
+
+/* install */
+/* the install box stays dark in both themes */
+.install-box { background: #14161b; color: #eef1f5; border-radius: 18px; padding: 36px; display: grid; gap: 18px; }
+.install-box h2 { color: #ffffff; }
+.install-box pre { margin: 0; font: 15px/1.9 var(--mono); background: rgb(255 255 255 / 6%); border-radius: 10px; padding: 16px 18px; overflow-x: auto; color: #e9ecf2; }
+.install-box p { color: #b9c0cc; }
+.install-box .btn { background: var(--amber); color: #14161b; border-color: var(--amber); }
+footer { padding-block: 40px 60px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.svg" alt=""> dudee</a>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#scores">Scores</a>
+      <a href="#facts">Fact ledger</a>
+      <a href="#limits">Limits</a>
+      <a class="gh" href="https://github.com/Nexa-Rupa/dudee">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>AI employees that <em>cite their facts</em>, and publish their test scores.</h1>
+      <p class="lede">dudee gives you a Content Creator, a Social Media Manager and a Marketing Manager that work with your own model keys. Every number in their drafts has to point to a source. Anything that posts, sends or spends waits for your OK. And every playbook is tested on graded cases, with the results on this page.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/Nexa-Rupa/dudee">Get it on GitHub</a>
+        <a class="btn" href="#demo">Watch the demo</a>
+      </div>
+      <div class="install"><code id="cmd">npx dudee init</code><button class="copy" data-copy="npx dudee init">Copy</button></div>
+      <div class="proof-line"><span>Open source, MIT, runs on your machine</span><span>Claude, GPT, Gemini, OpenRouter, Ollama…</span><span>Approvals before anything risky</span><span>Monthly budgets that pause work</span></div>
+    </div>
+
+    <div class="badge" aria-label="Example: a Content Creator's draft with its fact ledger">
+      <div class="badge-band"><span>CONTENT CREATOR</span><span>EMP-001</span></div>
+      <div class="badge-body">
+        <div class="who"><div class="avatar">L</div><div><b>Leo</b><small>drafted a social pack · 2 channels</small></div></div>
+        <div class="ledger">
+          <p class="ledger-title">Facts used</p>
+          <ul>
+            <li><span>Saturday 12 December, 10am–1pm</span><span class="src">notes/class.md</span></li>
+            <li><span>8 places, £65</span><span class="src">notes/class.md</span></li>
+            <li><span>Priya, head baker, 12 years</span><span class="src">notes/class.md</span></li>
+            <li><span>Last year's classes sold out</span><span class="src">notes/class.md</span></li>
+          </ul>
+        </div>
+        <div class="ask"><span><b>Maya</b> wants to post to Instagram</span><span class="pill">Allow</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Demo · one real run</p>
+      <h2>Brief it like a new hire. Watch every step.</h2>
+      <p class="lede">A Content Creator turns a page of notes into an Instagram carousel and a LinkedIn post, using a real model through OpenRouter. The company is fictional; the run is not.</p>
+    </div>
+    <div class="video-frame">
+      <video id="demo-video" controls playsinline preload="metadata" poster="demo-poster.jpg">
+        <source src="demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="video-note">The waiting time is sped up and marked on screen. Nothing else is edited.</p>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Scores, not promises</p>
+      <h2>Every playbook is graded before we call it done.</h2>
+      <p class="lede">Each case gives an employee a fictional company, its facts and a task, then grades the work two ways: fixed checks (the file exists, the real price is in it, banned hype words aren't) and a separate judge model scoring a rubric. A different model judges than the one doing the work. Run it yourself with <code>dudee eval</code>.</p>
+    </div>
+    <div class="score-top">
+      <div class="stat"><b class="num" data-k="passed">–</b><span>cases passed</span></div>
+      <div class="stat"><b class="num" data-k="mean">–</b><span>mean score</span></div>
+      <div class="stat"><b class="num" data-k="skills">–</b><span>skills tested</span></div>
+      <div class="stat"><b class="num" data-k="cost">–</b><span>model cost for the run</span></div>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="board-meta" id="board-meta">Loading the latest results…</p>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="wrap split">
+    <div>
+      <p class="label">The fact ledger</p>
+      <h2 style="margin-top:12px">Plausible numbers are the most common way AI writing goes wrong.</h2>
+      <p class="lede" style="margin-top:18px">"An average 7-minute visit." "Only 40 seats left." "Saves an hour a day." They read well and nobody gave them to the model. Our first eval runs caught all three.</p>
+      <ul class="bullets">
+        <li><b>Every specific gets a source.</b> Before a draft is handed over, the employee lists each number, price, date and name, and where it came from: your brief, its memory, a file, or a page it opened.</li>
+        <li><b>No source, no number.</b> Unsourced specifics are cut, not softened. Sourced ones aren't stretched: "40–60 minutes" never becomes "an hour".</li>
+        <li><b>Plans label their guesses.</b> A campaign plan can assume a conversion rate, but it says <code>Assumption:</code> and why.</li>
+      </ul>
+    </div>
+    <div class="doc" aria-label="Excerpt of a real draft">
+<pre><b>Facts used:</b>
+<span class="hl">- Saturday 12 December, 10am-1pm (source: notes/sourdough-class.md)</span>
+<span class="hl">- 8 places, £65 (source: notes/sourdough-class.md)</span>
+<span class="hl">- Priya, head baker, 12 years baking (source: notes/sourdough-class.md)</span>
+<span class="hl">- Float test method (source: notes/sourdough-class.md)</span>
+
+## LinkedIn
+The biggest mistake new sourdough bakers make?
+Using the starter before it's ready.
+…
+Eight places, <span class="bad">three already gone</span>. Last year's
+classes all sold out.</pre>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted)">A real excerpt from an eval run. The ledger is right, and the post still slipped in <span style="color:var(--danger);font-weight:700">"three already gone"</span>, which isn't in the notes. The judge passed it; we caught it reading the output. That's why the drafts are for you to approve, not to auto-publish.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">How it works</p>
+      <h2>A team you manage, not a chatbot you prompt.</h2>
+    </div>
+    <div class="steps">
+      <div class="card"><h3>Hire</h3><p>Pick a role and a model. Each employee gets its own memory (a plain <code>MEMORY.md</code>), files, skills and schedule.</p></div>
+      <div class="card"><h3>Brief</h3><p>Write to them like a new hire, or type <kbd>/</kbd> to run a skill. Every step shows as it happens.</p></div>
+      <div class="card"><h3>Approve</h3><p>Reading is free. Posting, sending, scheduling, calling and spending wait for <b>Allow</b>. Budgets pause anyone who hits theirs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">The tested roles</p>
+      <h2>Three employees with full playbooks.</h2>
+      <p class="lede">Playbooks are plain Markdown in the open Agent Skills format, the same one Claude Code and Codex read. Read them, change them, add your own.</p>
+    </div>
+    <div class="roles">
+      <div class="card"><div class="badge-band" style="background:var(--role-content)"><span>CONTENT CREATOR</span></div><div><h3>Leo</h3><p>Blog posts, social packs, content calendars and visuals, in your brand's voice.</p><div class="chips"><code>/brand-voice</code><code>/blog-post</code><code>/social-pack</code><code>/edit-pass</code><code>/content-calendar</code></div></div></div>
+      <div class="card"><div class="badge-band" style="background:var(--role-social)"><span>SOCIAL MEDIA MANAGER</span></div><div><h3>Maya</h3><p>Today's post for each account: a fresh angle, platform-native copy, an image or a rendered video, then publish after your OK.</p><div class="chips"><code>/post-draft</code><code>/video-script</code><code>/daily-autopost</code></div></div></div>
+      <div class="card"><div class="badge-band" style="background:var(--role-marketing)"><span>MARKETING MANAGER</span></div><div><h3>Sam</h3><p>What competitors changed and what to do about it, campaign plans with the funnel maths, SEO fixes written out in full.</p><div class="chips"><code>/competitor-watch</code><code>/campaign-plan</code><code>/seo-audit</code></div></div></div>
+    </div>
+    <p class="also">Also included, not yet tested with evals: a Calling Agent (consent-only calls through your Vapi account) and a Research Analyst.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Where it fits</p>
+      <h2>How dudee compares.</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th class="us">dudee</th><th>Hosted "AI employee" apps</th><th>Open-source agents (e.g. OpenClaw)</th></tr></thead>
+        <tbody>
+          <tr><td>Open source, self-hosted</td><td class="us"><span class="y">Yes</span>, MIT</td><td><span class="n">No</span></td><td><span class="y">Yes</span></td></tr>
+          <tr><td>Your own model keys</td><td class="us"><span class="y">Yes</span>, 17+ providers</td><td><span class="n">Usually not</span> (credits)</td><td><span class="y">Yes</span></td></tr>
+          <tr><td>Ready-made business roles</td><td class="us"><span class="y">Yes</span>, 3 tested + 2 beta</td><td><span class="y">Yes</span></td><td><span class="n">No</span>, a general assistant</td></tr>
+          <tr><td>Approval before posting or spending</td><td class="us"><span class="y">Yes</span>, on by default</td><td><span class="p">Varies</span></td><td><span class="p">Partly</span></td></tr>
+          <tr><td>Published eval scores per skill</td><td class="us"><span class="y">Yes</span>, on this page</td><td><span class="n">Not that we found</span></td><td><span class="n">Not that we found</span></td></tr>
+          <tr><td>Always-on with your laptop closed</td><td class="us"><span class="p">On your own server</span></td><td><span class="y">Yes</span></td><td><span class="p">On your own server</span></td></tr>
+          <tr><td>Slack and WhatsApp</td><td class="us"><span class="n">Not yet</span> (Telegram only)</td><td><span class="y">Often</span></td><td><span class="y">Yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Known limits</p>
+      <h2>What it doesn't do well yet.</h2>
+      <p class="lede">We'd rather you read this here than find it out.</p>
+    </div>
+    <div class="limits">
+      <div class="card"><h3>Facts still slip through</h3><p>The fact ledger cuts most invented specifics, not all. Our own runs show a post with a made-up detail the judge missed. Keep publishing behind approval.</p></div>
+      <div class="card"><h3>The judge is a model too</h3><p>Rubric scores come from another model. It's stricter than self-grading, but it misreads now and then. Treat one case's score as rough; trends across runs mean more.</p></div>
+      <div class="card"><h3>Test cases are tidy</h3><p>The eval companies are fictional with clean inputs. Real briefs are messier. We'll publish results from real design partners as we get them.</p></div>
+      <div class="card"><h3>No hosted version yet</h3><p>You run it on your machine or server. Routines run while dudee is running. Slack and WhatsApp aren't supported yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="install-box">
+      <h2>Hire your first employee in two minutes.</h2>
+      <p>Node.js 22.13 or newer. Bring a key from any provider, or run a local model.</p>
+<pre>npm install -g dudee
+dudee init
+dudee ui</pre>
+      <div class="cta-row" style="margin-top:0"><a class="btn" href="https://github.com/Nexa-Rupa/dudee">Star it on GitHub</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>dudee · MIT licensed</span>
+    <a href="https://github.com/Nexa-Rupa/dudee">GitHub</a>
+    <a href="https://www.npmjs.com/package/dudee">npm</a>
+    <a href="https://github.com/Nexa-Rupa/dudee/blob/main/docs/PACKS.md">Write your own role</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("cmd")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  setTimeout(() => (b.textContent = "Copy"), 1600);
+}));
+
+const bands = { "content-creator": "var(--role-content)", "social-media-manager": "var(--role-social)", "marketing-manager": "var(--role-marketing)" };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+fetch("evals.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((b) => {
+  const skills = b.roles.reduce((a, r) => a + r.skills.length, 0);
+  const set = (k, v) => (document.querySelector(`[data-k="${k}"]`).textContent = v);
+  set("passed", `${b.passed}/${b.cases}`);
+  set("mean", `${b.meanScore}%`);
+  set("skills", skills);
+  set("cost", `$${b.costUsd.toFixed(2)}`);
+  document.getElementById("board").innerHTML = b.roles.map((r) => `
+    <div class="role"><div class="badge-band" style="background:${bands[r.pack] ?? "var(--ink)"}"><span>${esc(r.title.toUpperCase())}</span></div>
+      <ul>${r.skills.map((s) => `<li><span class="skill-name">/${esc(s.skill)}</span><div class="cases">${s.cases.map((c) => {
+        const why = [...c.failedChecks, ...c.notes].join(" · ") || "full marks";
+        return `<span class="case ${c.passed ? "pass" : "fail"}" title="${esc(c.id)}: ${esc(why)}">${esc(c.id)} ${c.score}%</span>`;
+      }).join("")}</div></li>`).join("")}</ul></div>`).join("");
+  document.getElementById("board-meta").innerHTML = `Run on ${esc(b.date)} · work by <code>${esc(b.model)}</code>${b.judge ? ` · judged by <code>${esc(b.judge)}</code>` : ""} · pass mark 80% and every must-check met. Hover a case for the judge's notes. <a href="https://github.com/Nexa-Rupa/dudee/tree/main/packages/employees/packs">Read every case and rubric</a>.`;
+}).catch(() => { document.getElementById("board-meta").textContent = "Results load from evals.json next to this page. Run dudee eval and scripts/eval-scoreboard.mjs to create it."; });
+</script>
+</body>
+</html>

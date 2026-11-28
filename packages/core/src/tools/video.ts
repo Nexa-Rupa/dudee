@@ -92,7 +92,8 @@ export async function ensureRemotionStudio(home: string, signal?: AbortSignal) {
     if (!fs.existsSync(full) || fs.readFileSync(full, "utf8") !== body) fs.writeFileSync(full, body);
   }
   if (!fs.existsSync(path.join(dir, "node_modules", "@remotion", "cli"))) {
-    const r = await run(NPM, ["install", "--no-audit", "--no-fund", "--loglevel=error"], dir, 10 * 60_000, signal);
+    // 243 packages; on a slow connection this took 14 minutes, so allow 30 before giving up.
+    const r = await run(NPM, ["install", "--no-audit", "--no-fund", "--loglevel=error"], dir, 30 * 60_000, signal);
     if (r.code !== 0) throw new Error(`Installing Remotion failed:\n${r.out.slice(-2000)}`);
   }
   return dir;

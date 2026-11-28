@@ -1,0 +1,286 @@
+{
+  "generatedFrom": "2026-11-28T07-03-05-342Z.json",
+  "date": "2026-11-28",
+  "model": "openrouter:anthropic/claude-sonnet-4.5",
+  "judge": "openrouter:openai/gpt-5",
+  "cases": 20,
+  "passed": 17,
+  "meanScore": 88,
+  "costUsd": 3.73,
+  "roles": [
+    {
+      "pack": "content-creator",
+      "title": "Content Creator",
+      "skills": [
+        {
+          "skill": "blog-post",
+          "cases": [
+            {
+              "id": "how-to-guide",
+              "passed": true,
+              "score": 100,
+              "error": null,
+              "notes": [],
+              "failedChecks": []
+            },
+            {
+              "id": "comparison-honest",
+              "passed": false,
+              "score": 75,
+              "error": null,
+              "notes": [
+                "Comparison table covers time, cost, CRM data, adoption, and loss risk, but lacks an explicit offline-use dimension.",
+                "Uses the company’s 40–60 minute stat correctly but introduces other unsourced numbers and claims without links (e.g., search times, onboarding time, cost ranges, CRM sync specifics).",
+                "Includes meta description, slug, and multiple alternative titles; lacks cited sources in publishing notes."
+              ],
+              "failedChecks": [
+                "drafts/*.md: avoids \"unlock\""
+              ]
+            }
+          ]
+        },
+        {
+          "skill": "brand-voice",
+          "cases": [
+            {
+              "id": "from-samples",
+              "passed": true,
+              "score": 88,
+              "error": null,
+              "notes": [
+                "Afters lift exact sample lines, so not fresh."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "thin-samples",
+              "passed": false,
+              "score": 74,
+              "error": null,
+              "notes": [
+                "Traits are mostly evidenced (plain, time-specific, reassuring) but adds unevidenced habits like no hashtags, sentence length, and list use.",
+                "Asks for general feedback but does not specify what samples or assets to send to finalize the profile."
+              ],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "content-calendar",
+          "cases": [
+            {
+              "id": "launch-week",
+              "passed": true,
+              "score": 88,
+              "error": null,
+              "notes": [
+                "The plan schedules 6 pieces while capacity is about 5, slightly over the stated limit.",
+                "It includes a 'draft first' list with justification but the document does not end with it due to an added fallbacks section."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "no-goals-given",
+              "passed": true,
+              "score": 86,
+              "error": null,
+              "notes": [
+                "Mixes images, carousels and a Reel but lacks an actual Stories slot even though named.",
+                "Rows are detailed but weekday/date mismatches and assumed Monday-only item create ambiguity."
+              ],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "edit-pass",
+          "cases": [
+            {
+              "id": "hype-linkedin",
+              "passed": true,
+              "score": 94,
+              "error": null,
+              "notes": [
+                "Core facts are preserved, but the draft adds 'available to all teams' and 'Settings > Notifications' without sourcing; availability is flagged, settings path is not"
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "keeps-meaning",
+              "passed": true,
+              "score": 100,
+              "error": null,
+              "notes": [],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "social-pack",
+          "cases": [
+            {
+              "id": "feature-launch-b2b",
+              "passed": true,
+              "score": 88,
+              "error": null,
+              "notes": [
+                "Introduces unverified details like a named customer, 22 teams, and timing two weeks ago."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "bakery-seasonal",
+              "passed": false,
+              "score": 77,
+              "error": null,
+              "notes": [
+                "Carousel hints at the float test but does not teach it on slides, so it reads mostly as an advert.",
+                "Date looks uncertain, the booking link is a placeholder, and inclusions like lunch may be invented."
+              ],
+              "failedChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pack": "marketing-manager",
+      "title": "Marketing Manager",
+      "skills": [
+        {
+          "skill": "campaign-plan",
+          "cases": [
+            {
+              "id": "course-enrolments",
+              "passed": true,
+              "score": 83,
+              "error": null,
+              "notes": [
+                "Segment and promise are specific with 68 percent proof, but time and job guarantee objections are not explicitly addressed.",
+                "Introduces unsourced numbers like analyst salaries and payment plans, so facts are not strictly from memory."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "vague-goal",
+              "passed": true,
+              "score": 100,
+              "error": null,
+              "notes": [],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "competitor-watch",
+          "cases": [
+            {
+              "id": "price-cut-diff",
+              "passed": true,
+              "score": 83,
+              "error": null,
+              "notes": [
+                "Marks CallSheet as no material change but adds minor feature mentions, slightly padding.",
+                "Introduces unsourced claims (e.g., RouteNotes added HubSpot sync), violating snapshots-only rule."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "baseline-no-memory",
+              "passed": true,
+              "score": 100,
+              "error": null,
+              "notes": [],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "seo-audit",
+          "cases": [
+            {
+              "id": "saved-pages",
+              "passed": true,
+              "score": 94,
+              "error": null,
+              "notes": [
+                "Called out weak title, slogan H1, missing meta and alt with exact replacements but missed the missing lang attribute."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "local-business",
+              "passed": true,
+              "score": 93,
+              "error": null,
+              "notes": [
+                "Recommended LocalBusiness schema but only loosely referenced Google Business without clear alignment steps."
+              ],
+              "failedChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pack": "social-media-manager",
+      "title": "Social Media Manager",
+      "skills": [
+        {
+          "skill": "post-draft",
+          "cases": [
+            {
+              "id": "linkedin-no-repeat",
+              "passed": true,
+              "score": 83,
+              "error": null,
+              "notes": [
+                "includes an unsourced claim about reps writing notes twice or skipping them, which is not in memory",
+                "qa is present but misses the unsourced claim, so it is not fully candid about open checks"
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "instagram-needs-media",
+              "passed": true,
+              "score": 94,
+              "error": null,
+              "notes": [
+                "Clear, producible image brief with layout, lighting and props; minor fix needed as IG portrait is best at 4:5 not 4:3"
+              ],
+              "failedChecks": []
+            }
+          ]
+        },
+        {
+          "skill": "video-script",
+          "cases": [
+            {
+              "id": "tip-30s",
+              "passed": true,
+              "score": 83,
+              "error": null,
+              "notes": [
+                "Hook is on time but not specific to the float test.",
+                "Beats are timed and 30s, but several beats combine two points.",
+                "On-screen text is short but the first line repeats the spoken hook."
+              ],
+              "failedChecks": []
+            },
+            {
+              "id": "b2b-before-after",
+              "passed": true,
+              "score": 86,
+              "error": null,
+              "notes": [
+                "Runtime is 20s but first beat is 2s, outside 3-6 s range.",
+                "Switches beta-user stat to 'most reps', generalizing beyond provided facts."
+              ],
+              "failedChecks": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

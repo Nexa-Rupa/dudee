@@ -130,10 +130,15 @@ function TurnView({ turn, hire, live, waiting }: { turn: Turn; hire: HireView; l
   useTick(!!live);
   const tools = turn.steps.filter((s) => s.row.kind === "tool");
   const started = turn.ask?.at ?? live?.since;
-  const ended = turn.reply?.at;
+  // A task that failed has no reply; it ended at its last step, not "now" (or the timer would keep counting).
+  const ended = turn.reply?.at ?? (live ? undefined : turn.steps[turn.steps.length - 1]?.at);
   const spent = started ? (ended ? Date.parse(ended) : Date.now()) - Date.parse(started) : 0;
   const longest = Math.max(1, ...tools.map((s) => (s.row.kind === "tool" ? s.row.ms : 0)));
-  const failed = tools.some((s) => s.row.kind === "tool" && s.row.error);
+  // Why the whole task stopped, shown outside the folded steps so nobody mistakes it for "done, nothing to say".
+  const stopped = live
+    ? null
+    : turn.steps.flatMap((s) => (s.row.kind === "notice" && s.row.text.startsWith("Turn failed: ") ? [s.row.text.slice(13)] : [])).pop() ?? null;
+  const failed = !!stopped || tools.some((s) => s.row.kind === "tool" && s.row.error);
 
   return (
     <div className="turn">
@@ -199,6 +204,19 @@ function TurnView({ turn, hire, live, waiting }: { turn: Turn; hire: HireView; l
               ))}
             </ol>
           )}
+        </div>
+      )}
+
+      {stopped && !turn.reply && (
+        <div className="msg bot">
+          <p className="msg-meta">{hire.name}</p>
+          <div className="turn-error" role="alert">
+            <CircleAlert size={16} aria-hidden />
+            <div>
+              <strong>This task stopped before it finished.</strong>
+              <p>{stopped}</p>
+            </div>
+          </div>
         </div>
       )}
 
