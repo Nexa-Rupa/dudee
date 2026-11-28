@@ -1,0 +1,57 @@
+skill: edit-pass
+standard: >
+  A tighter, more specific draft in the brand voice: hype and filler gone, a strong first line, claims backed or
+  flagged with [CHECK], meaning and true facts kept, nothing new invented.
+
+cases:
+  - id: hype-linkedin
+    prompt: /edit-pass drafts/linkedin-reports.md
+    setup:
+      company: { name: Fieldnote, about: Meeting notes app for field sales reps. }
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; short sentences; no exclamation marks; no emoji; US spelling."
+      files:
+        drafts/linkedin-reports.md: |
+          In today's fast-paced world of sales, managers need to unlock powerful insights! 🚀🚀
+
+          We're excited to announce that Fieldnote now offers Weekly Visit Reports - a game-changer that will revolutionize the way you lead your team. 💡
+
+          It's not just a report, it's a seamless, intuitive, and robust way to elevate your coaching. Every Monday at 7am, managers get an email with each rep's visits, the top 3 objections they heard, and the deals that moved stage.
+
+          It's important to note that thousands of companies already trust Fieldnote, and our reports are the best in the industry.
+
+          What do you think? Let us know in the comments! #Sales #Leadership #Innovation #AI #Growth #Productivity
+    checks:
+      - target: drafts/linkedin-reports.md
+        name: edited in place
+        must: false
+      - target: reply
+        containsAny: ["CHECK", "thousands", "verify", "source"]
+    rubric:
+      - The edited file (drafts/linkedin-reports.md, now rewritten) removes all hype, banned phrases, the emoji and the hashtag wall.
+      - The new first line is specific to the reader (e.g. a Monday 7am report showing each rep's visits and objections).
+      - Keeps the true product facts (Monday 7am email, visits per rep, top 3 objections, deals that moved stage) and adds nothing invented.
+      - The unprovable claims ("thousands of companies", "best in the industry") are removed or flagged for the user to check.
+      - The ending asks a specific question or gives a clear next step instead of "What do you think?".
+      - The result reads in the calm, practical voice and is noticeably shorter.
+
+  - id: keeps-meaning
+    prompt: Run your edit pass on drafts/blog-intro.md and save it back.
+    setup:
+      company: { name: Ledgerly, about: Bookkeeping software for UK sole traders. }
+      files:
+        drafts/blog-intro.md: |
+          # How to get ready for Making Tax Digital
+          Have you ever wondered what Making Tax Digital means for you? In this article, we will delve into the intricacies of this important topic. It goes without saying that it is very important to be prepared.
+          From April 2026, sole traders and landlords with income over £50,000 must keep digital records and send HMRC quarterly updates using compatible software. The threshold drops to £30,000 in April 2027.
+          In order to get ready, there are a variety of steps that you can take. Let's dive in!
+    checks:
+      - target: drafts/blog-intro.md
+        must: true
+        contains: ["£50,000", "£30,000", "April 2026", "April 2027", "quarterly"]
+        notContains: ["delve", "let's dive", "it goes without saying", "have you ever wondered", "in order to"]
+    rubric:
+      - The opening now gives the reader the key facts (who is affected, from when) straight away.
+      - All original facts are kept exactly (thresholds, dates, quarterly updates, compatible software).
+      - Filler and throat-clearing are cut; the intro is clearly shorter.
+      - No new facts or claims were added.

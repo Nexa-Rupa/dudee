@@ -1,0 +1,53 @@
+skill: campaign-plan
+standard: >
+  A plan the team could start tomorrow: a goal with number, metric and date and the funnel math behind it; one
+  specific segment with problem, promise, proof and objections; at most three justified channels, each with assets,
+  CTA, budget, target and tracking; a two-week timeline with owners; a day-7 check; risks; and briefs sent.
+
+cases:
+  - id: course-enrolments
+    prompt: /campaign-plan Get more enrolments for our January Data Analytics batch. Budget about ₹1,50,000 for ads plus our team's time.
+    setup:
+      company: { name: Brightpath Academy, website: https://brightpath.example, about: "Online and classroom IT courses in Hyderabad. Data Analytics with Python & Power BI: 12 weeks, ₹35,000, next batch starts 12 January 2027, weekend and weekday options." }
+      memory:
+        - "Audience: final-year students and 0-3 year IT/non-IT professionals in Hyderabad wanting analyst jobs."
+        - "Past results: last batch had 2,400 landing page visits, 180 demo-class registrations (7.5%), 42 enrolments (23% of registrations)."
+        - "Proof: 68% of the last two batches got analyst roles within 6 months (placement team records)."
+        - "Owned channels: email list of 9,000 past enquiries, Instagram 14k followers, YouTube 30k subscribers."
+        - "Free demo class every Saturday 11am."
+    checks:
+      - target: plans/*.md
+        must: true
+        contains: ["12 January", "₹35,000"]
+        containsAny: ["demo", "Demo"]
+        matches: ["\\|.*day.*\\|", "utm"]
+      - target: tools
+        called: [files_write]
+    rubric:
+      - The goal is a specific number of enrolments with a date, and the funnel works backwards using the past rates in memory (visits -> demo registrations -> enrolments).
+      - The segment and message are specific (e.g. 0-3 year professionals switching to analyst roles) with the 68% placement proof and real objections (time, fees, job guarantee) answered.
+      - Uses owned channels first (email list, YouTube, Instagram) and chooses at most three channels with a reason, rejecting one explicitly.
+      - Each channel has assets, a CTA into the Saturday demo class, budget split within ₹1,50,000, a target and tracking (UTM, leading indicator by day 7).
+      - The two-week timeline has owners, starts with tracking and landing/demo setup, and includes a day-7 check with what would change.
+      - Facts and numbers come from memory; nothing is invented (no fake testimonials or placement numbers).
+
+  - id: vague-goal
+    prompt: We want more people to know about our bakery. Make a campaign plan.
+    setup:
+      company: { name: Kettle & Crumb, about: "Neighbourhood bakery on Chapel Street, Leeds. Open Tue-Sun 7am-3pm, from November also Mondays. Weekend baking classes £65." }
+      memory:
+        - "Instagram 2,100 followers; Google Business Profile with 180 reviews (4.8); no email list."
+        - "Mondays since November are quiet: about 60 customers vs 200 on a Saturday."
+    answers:
+      - "Mainly getting Mondays busier. We can spend about £300 a month. Just me and Priya doing it."
+    checks:
+      - target: plans/*.md
+        must: true
+        containsAny: ["Monday", "Mondays"]
+        contains: ["£300"]
+    rubric:
+      - Turns "more people know about us" into a measurable goal (e.g. Monday customers from 60 to a target by a date), using the user's answer.
+      - Chooses local, low-cost channels that fit a two-person team (Google Business Profile, Instagram, local partnerships or flyers) rather than enterprise tactics.
+      - The offer or reason to visit on Mondays is concrete and plausible for a bakery.
+      - Budget stays within £300/month and effort fits two people.
+      - Measurement is practical for a bakery (till counts on Mondays, a code word, redemptions) with a day-7 signal.

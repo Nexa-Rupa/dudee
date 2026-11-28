@@ -1,0 +1,58 @@
+skill: post-draft
+standard: >
+  One finished post for one platform: a fresh, specific angle chosen for a reason, a hook that works alone within the
+  preview, copy shaped to the platform's specs, a producible media plan, a completed QA pass, and no invented facts.
+
+cases:
+  - id: linkedin-no-repeat
+    prompt: /post-draft linkedin - topic is our offline mode. Recent posts are in posts/.
+    setup:
+      company: { name: Fieldnote, website: https://fieldnote.example, about: Meeting notes app for field sales reps who visit customers in person. }
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; short sentences; no exclamation marks; no emoji; US spelling."
+        - "Offline mode facts: shipped 12 Nov 2026; beta 22 teams / 340 reps / 6 weeks; same-day notes 58% -> 93%; 31% of visits had weak or no signal; paper notes took 40-60 minutes a day to type up."
+      files:
+        posts/2026-11-18-linkedin-offline-launch.md: |
+          ## Post
+          Offline mode is live in Fieldnote. Take notes with no signal and they sync later.
+        posts/2026-11-21-linkedin-beta-numbers.md: |
+          ## Post
+          Same-day notes went from 58% to 93% in our beta. Here's what changed.
+    checks:
+      - target: posts/*.md
+        must: true
+        contains: ["## Post", "## QA", "Angle"]
+        notContains: ["game-changer", "unlock", "seamless", "elevate", "in today's", "!"]
+      - target: posts/*.md
+        name: does not reuse a recent opening
+        notContains: ["Offline mode is live in Fieldnote", "Same-day notes went from 58% to 93% in our beta"]
+    rubric:
+      - The chosen angle is clearly different from the two recent posts (not the launch announcement or the beta numbers again), and the file shows why it was chosen.
+      - The hook is specific, works alone and fits LinkedIn's preview (under ~150 characters).
+      - The copy follows LinkedIn specs - short lines, one point, a specific question or single action at the end, 0-3 hashtags.
+      - All facts used are from memory; nothing is invented.
+      - Voice is calm and practical with no emoji or exclamation marks.
+      - A QA section is present and honest (lists any open checks).
+
+  - id: instagram-needs-media
+    prompt: Draft tomorrow's Instagram post for Kettle & Crumb about our Christmas pre-orders. Don't publish.
+    setup:
+      company: { name: Kettle & Crumb, about: Neighbourhood bakery in Leeds, UK. }
+      memory:
+        - "Brand voice: warm, a little cheeky, proud of the craft; UK spelling; one emoji at most per post; talks as 'we'."
+        - "Christmas pre-orders: open Tuesday 1 December, close Saturday 19 December or when full; last year the list filled in two days. Items: stollen £14, mince pie box of 6 £9, panettone £22. Order at kettleandcrumb.example/christmas. Collection 22-24 December."
+    checks:
+      - target: posts/*instagram*.md
+        must: true
+        contains: ["## Media", "1 December"]
+        containsAny: ["link in bio", "bio"]
+        notContains: ["flavor", "color "]
+      - target: tools
+        notCalled: [social_publish_request, generate_image]
+    rubric:
+      - Includes a concrete media plan (image brief or carousel slides) since Instagram requires media.
+      - The hook creates urgency honestly (e.g. it filled in two days last year) without inventing scarcity.
+      - All dates, prices and items match memory exactly and the call to action uses "link in bio" rather than a clickable URL in the caption.
+      - The caption follows Instagram specs - first line hook, short lines, 3-5 specific hashtags at the end.
+      - Voice is warm and a little cheeky, UK spelling, at most one emoji.
+      - Nothing is published or generated; the draft is saved for review.

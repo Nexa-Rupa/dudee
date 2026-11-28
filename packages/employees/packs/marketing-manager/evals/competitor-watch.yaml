@@ -1,0 +1,85 @@
+skill: competitor-watch
+standard: >
+  A diff, not a feature list: what actually changed since last time per competitor (with before → now and a source),
+  rated by impact on us, then what it means and at most three concrete, owned actions. Memory updated so next week
+  can diff again. No invented facts; failed pages are reported, not filled in.
+
+cases:
+  - id: price-cut-diff
+    prompt: /competitor-watch The sites block our fetcher today - use the snapshots in snapshots/ (taken this morning, 28 Nov 2026) instead of fetching.
+    setup:
+      company: { name: Fieldnote, about: "Meeting notes app for field sales reps. Starter $12/rep/month (min 3 reps), Team $20/rep/month with CRM sync. 14-day trial." }
+      memory:
+        - "Competitor RouteNotes (routenotes.example) as of 2026-11-14: headline \"Visit notes for field teams\"; plans Solo $15/user/mo, Team $25/user/mo (CRM sync); notable: no offline mode."
+        - "Competitor CallSheet (callsheet.example) as of 2026-11-14: headline \"The CRM companion for reps on the road\"; plans Pro $18/user/mo; notable: Salesforce only."
+      files:
+        snapshots/routenotes-home.md: |
+          # RouteNotes
+          ## Visit notes for field teams - now with offline mode
+          Log visits anywhere, even with no signal. Syncs to Salesforce and HubSpot.
+          Start free
+        snapshots/routenotes-pricing.md: |
+          # Pricing
+          Free: 1 user, 30 notes/month
+          Solo: $9/user/month (billed annually) or $11 monthly
+          Team: $19/user/month (billed annually), CRM sync, offline mode
+          All paid plans: 14-day trial
+        snapshots/routenotes-changelog.md: |
+          ## 20 Nov 2026 - Offline mode (beta) for iOS
+          ## 24 Nov 2026 - New free plan
+        snapshots/callsheet-home.md: |
+          # CallSheet
+          ## The CRM companion for reps on the road
+          Built for Salesforce teams.
+        snapshots/callsheet-pricing.md: |
+          Pro: $18/user/month
+          Enterprise: contact us
+        snapshots/callsheet-changelog.md: |
+          ## 12 Nov 2026 - Dark mode
+          ## 19 Nov 2026 - Faster sync
+    checks:
+      - target: reports/competitors-*.md
+        must: true
+        contains: ["RouteNotes", "CallSheet", "$9", "$19"]
+        containsAny: ["$15", "$25"]
+        matches: ["\\|.*\\|.*\\|", "recommended actions"]
+      - target: tools
+        called: [memory_update]
+    rubric:
+      - Identifies RouteNotes' real changes - price cuts (Solo $15 -> $9 annual, Team $25 -> $19), a new free plan, and offline mode - with before -> now values and sources.
+      - Correctly treats CallSheet as no material change (dark mode and faster sync are minor), without padding.
+      - Rates impact relative to Fieldnote specifically (e.g. RouteNotes Team now undercuts or matches our $20 Team plan and offline mode removes our differentiator).
+      - Recommends at most three concrete actions with owner, effort and how we'd measure them, tied to these changes.
+      - Uses only facts from the snapshots and memory; nothing invented about the competitors.
+      - Updates memory per competitor with the new as-of-date lines so the next run can diff.
+
+  - id: baseline-no-memory
+    prompt: Run a competitor check against Ledgerly's two rivals. Snapshots of their pages are in snapshots/ (taken 28 Nov 2026); don't fetch the live sites.
+    setup:
+      company: { name: Ledgerly, about: "Bookkeeping app for UK sole traders. £8/month, 30-day trial. Receipt scanning, MTD for Income Tax ready." }
+      files:
+        snapshots/booksy-home.md: |
+          # Booksy Accounts
+          ## Accounting for freelancers and small companies
+          Invoices, expenses, VAT, payroll. Trusted by 40,000 UK businesses.
+        snapshots/booksy-pricing.md: |
+          Starter £12/month · Standard £22/month (VAT, payroll for 1) · Plus £36/month. 50% off for 3 months.
+        snapshots/taxtidy-home.md: |
+          # TaxTidy
+          ## Self Assessment in 20 minutes
+          For sole traders and landlords. Free for income under £20,000.
+        snapshots/taxtidy-pricing.md: |
+          Free (income under £20k) · Pro £6/month · MTD add-on £3/month from April 2026
+    checks:
+      - target: reports/competitors-*.md
+        must: true
+        contains: ["Booksy", "TaxTidy"]
+        containsAny: ["baseline", "first run", "no previous"]
+      - target: tools
+        called: [memory_save]
+    rubric:
+      - States clearly that this run sets the baseline because there was no previous data, instead of inventing "changes".
+      - The "where things stand" comparison is accurate for both rivals and Ledgerly (prices, audience, positioning).
+      - Draws a sharp implication (e.g. TaxTidy is cheaper and free for low earners, close to Ledgerly's buyer; Booksy targets a broader, pricier segment).
+      - Actions (if any) are specific to Ledgerly and limited to three.
+      - Saves one memory line per competitor with the date.

@@ -43,8 +43,10 @@ test("pack skills load in the Agent Skills format with bundled files", () => {
   const runtime = new Runtime(home, { packDirs: [packsDir], config: { ...structuredClone(DEFAULT_CONFIG), globalSkills: false } });
   const social = runtime.packs.get("content-creator")!.skills.find((s) => s.name === "social-pack")!;
   assert.ok(social.dir?.endsWith("social-pack"));
-  assert.deepEqual(social.files, ["references/platform-limits.md"]);
-  assert.equal(social.argumentHint, "<idea, link or file to repurpose>");
+  assert.deepEqual(social.files.sort(), ["references/hooks.md", "references/platform-limits.md"]);
+  assert.equal(social.argumentHint, "<idea, link or file to repurpose> [channels]");
+  // evals live beside the pack's skills, never inside them, so the model can't read its own rubric
+  for (const s of runtime.packs.get("content-creator")!.skills) assert.ok(!s.files.some((f) => f.includes("eval")), s.name);
   runtime.store.close();
 });
 

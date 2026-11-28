@@ -1,0 +1,55 @@
+skill: content-calendar
+standard: >
+  A calendar someone could draft from without asking a question: every row has a date, channel, format, a specific
+  angle or hook, the goal it serves and a CTA; a hero piece with derived posts; no repeated angles; realistic volume.
+
+cases:
+  - id: launch-week
+    prompt: /content-calendar Plan the week of Monday 30 November 2026 for LinkedIn, X and a weekly newsletter.
+    setup:
+      company: { name: Fieldnote, about: Meeting notes app for field sales reps. $12 per rep per month, 14-day free trial. }
+      goals:
+        - 150 trial sign-ups in December
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; no emoji."
+        - "Launch: offline mode shipped 12 Nov. Beta result: same-day notes 58% -> 93% (340 reps)."
+        - "Capacity: one person, about 5 pieces a week."
+      files:
+        calendar/2026-W47.md: |
+          | Date | Channel | Hook |
+          | Tue 18 Nov | LinkedIn | Offline mode is live |
+          | Thu 20 Nov | X | Notes without signal |
+    checks:
+      - target: calendar/*.md
+        must: true
+        matches: ["\\|.*\\|.*\\|", "(mon|monday)[^|]*30 nov", "draft first"]
+        containsAny: ["trial"]
+      - target: calendar/2026-W49.md
+        name: saved under the ISO week
+    rubric:
+      - Every row has a specific angle or hook (not just a topic) plus the goal and call to action.
+      - There is a hero piece and other posts are derived from it, with format variety across the week.
+      - The volume fits the stated capacity of about 5 pieces.
+      - Angles do not repeat last week's offline-mode posts; they find new angles on the launch or other themes.
+      - Dates and weekdays are correct for the week of Monday 30 November 2026 (ISO week 49).
+      - Ends with a short "draft first" list that justifies the order.
+
+  - id: no-goals-given
+    prompt: Plan next week's Instagram content for us.
+    setup:
+      company: { name: Kettle & Crumb, about: Neighbourhood bakery in Leeds, UK. Sourdough, pastries, weekend baking classes. }
+      memory:
+        - "Brand voice: warm, a little cheeky, proud of the craft; UK spelling; one emoji at most per post."
+    answers:
+      - "Fill the Saturday 12 December sourdough class (8 places, £65) and get more people in on Mondays now that we open then."
+    checks:
+      - target: calendar/*.md
+        must: true
+        contains: ["£65"]
+        containsAny: ["Monday", "Mondays"]
+    rubric:
+      - Asks for (or clearly states assumptions about) goals before planning, then uses the user's answer.
+      - The plan serves both goals - filling the class and Monday footfall - with specific angles for each.
+      - Uses Instagram-native formats (Reels, carousels, Stories) with realistic posting times for a local consumer brand.
+      - Angles are specific to a bakery's world (bakes, the team, behind the scenes) rather than generic marketing posts.
+      - Rows are complete enough to draft from without further questions.

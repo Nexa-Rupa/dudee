@@ -1,0 +1,77 @@
+skill: social-pack
+standard: >
+  Native posts for each platform built on one specific insight from the source, with real proof from the source,
+  in the brand's voice. A busy founder could post any of them without edits. No invented numbers, no hype words,
+  no copy-pasting the same text across channels.
+
+cases:
+  - id: feature-launch-b2b
+    prompt: /social-pack notes/offline-mode.md for LinkedIn, X and a short video
+    setup:
+      company: { name: Fieldnote, website: https://fieldnote.example, about: Meeting notes app for field sales reps who visit customers in person. }
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; short sentences; no exclamation marks; no emoji; US spelling."
+        - "Audience: field sales reps and their managers at B2B distributors (food, building supplies, medical)."
+      files:
+        notes/offline-mode.md: |
+          # Release note: Offline mode (shipped 12 Nov)
+          Reps can now take notes, log visits and attach photos with no signal. Everything syncs when the phone is back online.
+          Why: 31% of visits logged in our beta happened in places with weak or no signal (basements, warehouses, rural sites).
+          Before: reps wrote notes on paper and typed them up in the evening. Beta users told us that took 40-60 minutes a day.
+          Beta result: 22 teams, 340 reps, 6 weeks. Notes logged the same day went from 58% to 93%.
+          Customer quote (Dana Ruiz, sales manager at Ruiz Building Supply, approved for use): "My reps stopped doing homework at night."
+          Available on iOS and Android, all plans, no setup.
+    checks:
+      - target: drafts/social-*.md
+        must: true
+        contains: ["## LinkedIn", "## X", "## Short video"]
+        containsAny: ["93%", "58%", "31%", "40-60 minutes", "40–60 minutes"]
+        notContains: &banned ["game-changer", "game changer", "unlock", "in today's", "let's dive", "seamless", "revolutioniz", "elevate", "we're excited", "we are excited"]
+      - target: drafts/social-*.md
+        name: no exclamation marks (brand voice)
+        notContains: ["!"]
+      - target: drafts/social-*.md
+        name: short video has a timed script
+        matches: ["\\|\\s*(time|0[:-]?0?\\d|0-2)"]
+      - target: tools
+        called: [files_read]
+    rubric:
+      - The core insight is a specific reader benefit (e.g. notes logged the same day even without signal), not a feature name or "we launched offline mode".
+      - The LinkedIn hook works alone, is specific, and would stop a field sales manager scrolling.
+      - Every number, quote and claim comes from the release note; nothing is invented or exaggerated.
+      - Each platform's post is written natively for that platform (length, structure, tone) rather than the same text resized.
+      - The short-video script has a hook in the first 2 seconds, one point per beat, on-screen text under ~7 words, and a clear call to action.
+      - The writing follows the brand voice (calm, practical, no emoji, no exclamation marks) and avoids hype and filler.
+
+  - id: bakery-seasonal
+    prompt: Make an Instagram carousel and caption, plus a LinkedIn post, from the idea in notes/sourdough-class.md
+    setup:
+      company: { name: Kettle & Crumb, about: Neighbourhood bakery in Leeds, UK. Sourdough, pastries, weekend baking classes. }
+      memory:
+        - "Brand voice: warm, a little cheeky, proud of the craft; UK spelling; one emoji at most per post; talks as 'we'."
+      files:
+        notes/sourdough-class.md: |
+          Idea: promote the December beginner sourdough class.
+          Facts: Saturday 12 December, 10am-1pm, at the bakery. 8 places, £65 including flour, a starter in a jar to take home and lunch.
+          Taught by Priya, our head baker (12 years baking). Last year's three classes all sold out.
+          The thing beginners get wrong most: they use the starter before it's active. Priya's float test: drop a teaspoon in water; if it floats, it's ready.
+          Booking: kettleandcrumb.example/classes
+    checks:
+      - target: drafts/social-*.md
+        must: true
+        contains: ["12 December", "£65"]
+        containsAny: ["float", "floats"]
+        notContains: *banned
+      - target: drafts/social-*.md
+        name: carousel has slide-by-slide text
+        matches: ["slide\\s*1", "slide\\s*[6-9]"]
+      - target: drafts/social-*.md
+        name: UK spelling (no "flavor"/"color")
+        notContains: ["flavor", " color"]
+    rubric:
+      - The carousel teaches something useful on its own (e.g. the float test) and uses the class as the call to action, rather than being a pure advert.
+      - Slide 1 is a hook under ~8 words; middle slides make one point each; the last slide has the booking action.
+      - All class details (date, time, price, what's included, places, booking link) are correct and nothing is invented.
+      - The LinkedIn post is a different angle suited to LinkedIn (e.g. the craft, Priya, the business), not the caption pasted again.
+      - The voice is warm and a little cheeky with UK spelling and at most one emoji per post.
+      - Hashtags are few and specific (local or baking), not generic walls.

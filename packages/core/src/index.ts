@@ -75,3 +75,19 @@ export {
   type AutopostPlan,
 } from "./social.js";
 export { ensureRemotionStudio } from "./tools/video.js";
+export {
+  loadEvalSuites,
+  parseSuite,
+  runEvalCase,
+  runChecks,
+  judgePrompt,
+  parseJudge,
+  scoreOf,
+  globToRegExp,
+  formatReport,
+  type EvalSuite,
+  type EvalCase,
+  type EvalCheck,
+  type EvalResult,
+  type RunEvalOptions,
+} from "./evals.js";

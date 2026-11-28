@@ -1,0 +1,47 @@
+skill: video-script
+standard: >
+  A short vertical video script that works muted: hook seen and heard at 0 s, timed beats with one point each, on-screen
+  text under 7 words, captions with times, spoken lines that fit the time at ~2.5 words/second, a single clear action,
+  and an engine choice - ready to turn into a Remotion spec.
+
+cases:
+  - id: tip-30s
+    prompt: /video-script The sourdough float test, 30 seconds, for Instagram Reels.
+    setup:
+      company: { name: Kettle & Crumb, about: Neighbourhood bakery in Leeds, UK. Weekend baking classes. }
+      memory:
+        - "Brand voice: warm, a little cheeky, proud of the craft; UK spelling; one emoji at most per post."
+        - "Float test (from Priya, head baker, 12 years): drop a teaspoon of starter in water; if it floats it's active and ready. Usually 4-8 hours after feeding at room temperature. Beginners' most common mistake is using the starter before it's active."
+        - "Beginner sourdough class: Saturday 12 December, 10am-1pm, £65, 8 places. Booking: link in bio."
+    checks:
+      - target: videos/*script*.md
+        must: true
+        matches: ["\\|\\s*0\\s*[-–]\\s*[12]", "runtime"]
+        containsAny: ["remotion", "Remotion"]
+        notContains: ["flavor"]
+    rubric:
+      - The hook lands in the first 2 seconds, both spoken and on screen, and is specific to the float test.
+      - Beats are timed, each makes one point, and the total runtime is within about ±10% of 30 seconds.
+      - Spoken words fit the beat lengths at roughly 2.5 words per second (no beat is overstuffed).
+      - On-screen text is short (under ~7 words) and doesn't simply repeat the spoken line.
+      - Captions are listed with start and end times.
+      - Facts match memory (Priya, timing, the class details) and the ending gives one clear action.
+
+  - id: b2b-before-after
+    prompt: Script a 20-second TikTok/Shorts video for Fieldnote showing typing notes at night vs logging them in the car park.
+    setup:
+      company: { name: Fieldnote, about: Meeting notes app for field sales reps. }
+      memory:
+        - "Brand voice: practical and calm; no emoji; no exclamation marks; US spelling."
+        - "Beta users said typing up paper notes took 40-60 minutes a day. Voice-to-text and visit templates let reps log a visit in about 2 minutes."
+    checks:
+      - target: videos/*script*.md
+        must: true
+        containsAny: ["40-60", "40–60", "2 minutes", "two minutes"]
+        notContains: ["!", "game-changer"]
+    rubric:
+      - Uses a before/after structure that opens on a striking after or before moment in the first 2 seconds.
+      - Total runtime is about 20 seconds with beats of 3-6 seconds.
+      - The visual plan is concrete and producible (scene types or shots), with brand colours and safe zones noted.
+      - Only the facts from memory are used; no invented statistics or testimonials.
+      - Ends with one clear action suited to TikTok/Shorts.

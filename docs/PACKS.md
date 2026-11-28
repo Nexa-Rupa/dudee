@@ -65,3 +65,53 @@ license: MIT                         # optional
 ```
 
 Put long reference material in `references/` and helper scripts in `scripts/`; the employee reads them with `read_skill_file`, and runs scripts with `run_command` if the `shell` tool is on. Write steps a capable new hire could follow: what to check, what to produce, where to save it. A single `skills/name.md` file also works for short skills.
+
+## evals/<skill>.yaml
+
+Evals show whether a skill produces work a person would accept. They sit in the pack's `evals/` folder, beside the
+skills rather than inside them, so an employee never reads its own rubric.
+
+```yaml
+skill: show-notes
+standard: >            # what great work looks like; the judge reads this
+  Show notes a listener would use: chapters with times, every link real, no filler.
+cases:
+  - id: interview-episode
+    prompt: /show-notes transcripts/ep-42.md
+    setup:             # a fresh workspace for each case
+      company: { name: Acme Podcasts, about: A weekly show for indie founders. }
+      memory: ["Voice: dry, plain, no hype."]
+      files: { transcripts/ep-42.md: "…" }
+    answers: ["Use the guest's company name, not theirs."]   # replies to ask_user, in order
+    checks:            # deterministic; a failing `must` fails the case
+      - target: drafts/*.md          # a file glob, `reply`, or `tools`
+        must: true
+        contains: ["## Chapters"]
+        notContains: ["game-changer"]
+        matches: ["\d\d:\d\d"]   # case-insensitive regular expressions
+        minWords: 200
+        maxWords: 900
+      - target: tools
+        called: [files_read]
+        notCalled: [social_publish_request]
+    rubric:            # a judge model scores each 0, 1 or 2
+      - Chapters match the topics in the transcript, in order, with times.
+      - Every link is one mentioned in the episode; none are invented.
+    pass: 0.8          # optional, default 0.8
+```
+
+Run them with a real model:
+
+```bash
+dudee eval content-creator                       # every skill of a role
+dudee eval content-creator social-pack -m openrouter:anthropic/claude-sonnet-4.5 -j anthropic:claude-opus-5-5
+dudee eval marketing-manager seo-audit --case saved-pages --keep
+```
+
+Each case runs in a throwaway workspace. Anything that needs approval (publishing, calls, paid image or video
+generation, messages) is refused, so a case measures the work itself and nothing leaves your machine except model and
+web requests. The score is 30% checks and 70% rubric. Results are saved to `.dude/evals/` (or `./dudee-evals/`
+outside a workspace), and the command exits with an error when a case fails, so it can run in CI.
+
+Good cases use a fictional company with real-looking facts, seed every fact the skill needs (so the judge can spot
+invented ones), and ask for snapshots instead of live pages when the result must not depend on today's web.

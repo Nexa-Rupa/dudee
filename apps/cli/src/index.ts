@@ -30,6 +30,12 @@ import {
   setSecret,
   exportTeam,
   importTeam,
+  loadPacks,
+  loadEvalSuites,
+  runEvalCase,
+  formatReport,
+  resolveModel,
+  type EvalResult,
   type ApprovalDecision,
   type Hire,
   type RuntimeEvent,
@@ -643,6 +649,72 @@ program
       }
     }
     runtime.store.close();
+  });
+
+program
+  .command("eval [role] [skill]")
+  .description("Grade a role's skills against its eval cases with a real model (nothing is published or sent)")
+  .option("-m, --model <model>", "model under test, e.g. anthropic:claude-sonnet-5-5 (default: the workspace model)")
+  .option("-j, --judge <model>", "model that grades the work (default: the model under test)")
+  .option("-c, --case <id>", "run only this case")
+  .option("--keep", "keep each case's sandbox folder to read what was written")
+  .option("--json", "print the full results as JSON")
+  .action(async (role: string | undefined, skill: string | undefined, o) => {
+    const ws = isInitialized(home);
+    const config = ws ? loadConfig(home) : structuredClone(DEFAULT_CONFIG);
+    if (ws) loadSecrets(home);
+    setCustomProviders(config.providers);
+    const dirs = [packsDir, ...config.packDirs.map((d) => path.resolve(home, d))];
+    const packs = loadPacks(dirs);
+    const suites = [...packs.values()]
+      .filter((p) => !role || p.id === role)
+      .flatMap((p) => loadEvalSuites(p.dir, p.id))
+      .filter((s) => !skill || s.skill === skill);
+    if (!suites.length) {
+      const withEvals = [...packs.values()].filter((p) => loadEvalSuites(p.dir, p.id).length).map((p) => p.id);
+      console.error(red(`No evals found${role ? ` for ${role}${skill ? `/${skill}` : ""}` : ""}.`) + ` Roles with evals: ${withEvals.join(", ") || "none"}`);
+      process.exitCode = 1;
+      return;
+    }
+    const model = String(o.model ?? config.model);
+    const judgeId = String(o.judge ?? model);
+    let judge;
+    try {
+      resolveModel(model);
+      judge = resolveModel(judgeId);
+    } catch (err) {
+      console.error(red(errorText(err)));
+      process.exitCode = 1;
+      return;
+    }
+    console.log(dim(`model ${model} · judge ${judgeId} · approvals are refused, so nothing is published or sent\n`));
+    const results: EvalResult[] = [];
+    for (const suite of suites) {
+      for (const c of suite.cases.filter((x) => !o.case || x.id === o.case)) {
+        out.write(`${bold(`${suite.pack}/${suite.skill}/${c.id}`)} `);
+        const r = await runEvalCase(suite, c, {
+          packDirs: dirs,
+          model,
+          resolveModel: (id) => resolveModel(id),
+          judge,
+          config: { prices: config.prices, providers: config.providers },
+          keep: o.keep,
+          onEvent: (e) => {
+            if (e.type === "tool") out.write(dim("·"));
+          },
+        });
+        results.push(r);
+        out.write(` ${r.passed ? green("pass") : red("fail")} ${Math.round(r.score * 100)}%${r.error ? red(` ${r.error}`) : ""} ${dim(`${Math.round(r.ms / 1000)}s`)}\n`);
+      }
+    }
+    console.log("\n" + formatReport(results));
+    const dir = ws ? path.join(home, "evals") : path.resolve("dudee-evals");
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+    fs.writeFileSync(file, JSON.stringify(results, null, 2));
+    console.log(dim(`\nFull results: ${file}`));
+    if (o.json) console.log(JSON.stringify(results, null, 2));
+    if (results.some((r) => !r.passed)) process.exitCode = 1;
   });
 
 program

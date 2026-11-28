@@ -1,0 +1,66 @@
+skill: seo-audit
+standard: >
+  A prioritised, concrete fix list grounded in what the pages actually contain: exact new titles, meta descriptions
+  and H1s; real issues (noindex, missing meta, thin money pages, slogan H1s, missing alt) ranked by impact and effort;
+  a realistic view of target terms; and honest "not checked" notes. No generic advice and no invented metrics.
+
+cases:
+  - id: saved-pages
+    prompt: /seo-audit Audit the saved pages in site/ (the live site is behind a login wall today). Target terms are "bookkeeping app for sole traders" and "making tax digital software".
+    setup:
+      company: { name: Ledgerly, website: https://ledgerly.example, about: "Bookkeeping app for UK sole traders. £8/month, 30-day trial. Receipt scanning, MTD for Income Tax ready." }
+      files:
+        site/home.html: |
+          <html><head><title>Home | Ledgerly</title></head>
+          <body><h1>Do more of what you love</h1>
+          <p>Ledgerly takes care of the boring stuff.</p>
+          <img src="hero.png">
+          <a href="/pricing">Pricing</a> <a href="/blog">Blog</a>
+          </body></html>
+        site/pricing.html: |
+          <html lang="en"><head><title>Pricing</title><meta name="description" content="Ledgerly pricing."></head>
+          <body><h1>Simple pricing</h1><h1>One plan</h1><p>£8/month. Cancel anytime.</p></body></html>
+        site/mtd.html: |
+          <html lang="en"><head><title>Making Tax Digital for Income Tax: what sole traders need to do | Ledgerly</title>
+          <meta name="robots" content="noindex">
+          <meta name="description" content="From April 2026 sole traders earning over £50,000 must keep digital records and send quarterly updates. Here's how to get ready.">
+          </head><body><h1>Making Tax Digital for sole traders</h1>
+          <h2>Who needs to comply</h2><p>From April 2026, sole traders and landlords with qualifying income over £50,000 ... (1,400 words)</p>
+          <h2>What software you need</h2><h2>How Ledgerly helps</h2></body></html>
+    checks:
+      - target: reports/seo-audit-*.md
+        must: true
+        containsAny: ["noindex"]
+        contains: ["Home | Ledgerly"]
+        matches: ["\\|.*impact.*\\|", "this week", "not checked"]
+    rubric:
+      - Flags the noindex on the MTD page as a High-impact issue, since it is the page that should rank for "making tax digital software".
+      - Flags the home page problems - weak title "Home | Ledgerly", slogan H1, missing meta description, missing alt text and missing lang - and proposes exact replacements.
+      - Flags the pricing page's duplicate H1s, vague title and thin meta description, with exact fixes.
+      - Fixes are concrete (full proposed titles and meta descriptions within length limits), sorted by impact then effort, with a clear top 3 for this week.
+      - Maps each target term to a page and notes gaps (e.g. no dedicated page for "bookkeeping app for sole traders").
+      - Does not invent speed scores, rankings, traffic or backlinks; lists them as not checked.
+
+  - id: local-business
+    prompt: Do a quick SEO audit of our saved home page in site/index.html. We want to show up for "bakery in Leeds" and "sourdough Leeds".
+    setup:
+      company: { name: Kettle & Crumb, about: "Neighbourhood bakery on Chapel Street, Leeds. Sourdough, pastries, weekend baking classes." }
+      files:
+        site/index.html: |
+          <html lang="en-GB"><head><title>Kettle & Crumb</title>
+          <meta name="description" content="Welcome to our website!"></head>
+          <body><h1>Good bread. Proper tea.</h1>
+          <p>Come and see us.</p>
+          <img src="loaf.jpg" alt=""><img src="shop.jpg" alt="">
+          <p>Open Tue-Sun 7am-3pm</p></body></html>
+    checks:
+      - target: reports/seo-audit-*.md
+        must: true
+        containsAny: ["Leeds"]
+        matches: ["LocalBusiness|Google Business"]
+    rubric:
+      - Proposes an exact title and meta description containing "Leeds" and the bakery's offer, within length limits.
+      - Identifies the thin content and missing location details (address on Chapel Street, opening hours structure, what they bake) on the page.
+      - Recommends LocalBusiness structured data and Google Business Profile alignment appropriate for a local business.
+      - Flags the empty alt text on meaningful images with example alt text.
+      - Keeps the list prioritised and short enough for a small business to act on.

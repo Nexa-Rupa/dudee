@@ -1,0 +1,65 @@
+skill: brand-voice
+standard: >
+  A voice profile specific enough that two writers following it would sound alike: evidence-based traits with
+  "so we…" consequences, anti-traits, vocabulary and formatting habits, and before/after rewrites grounded in the
+  samples. Saved as brand/voice.md with a one-line summary in memory.
+
+cases:
+  - id: from-samples
+    prompt: /brand-voice Use only the samples in samples/ - our website is down today.
+    setup:
+      company: { name: Kettle & Crumb, about: Neighbourhood bakery in Leeds, UK. }
+      files:
+        samples/instagram-1.md: |
+          Croissant o'clock. 6am, 81 layers, one very tired baker. Worth it. 🥐
+          Out of the oven at 7, gone by 10 most Saturdays - you've been warned.
+        samples/instagram-2.md: |
+          Our sourdough takes 36 hours. We could rush it. We won't.
+          Long ferment = better crust, deeper flavour, easier on the tummy. Saturday loaves from 8am.
+        samples/newsletter-oct.md: |
+          Hello lovely people,
+          October's here and so are the cinnamon buns (sorry, diet). Priya's been testing a cardamom version all week and honestly we're a bit obsessed.
+          Two bits of news: we're open Mondays from November, and the Christmas pre-order list goes live on the 1st. Last year it filled in two days, so set a reminder.
+          See you at the counter,
+          Tom & the Kettle & Crumb lot
+        samples/about.md: |
+          We're a small bakery on Chapel Street. We bake everything here, from scratch, every morning, with flour from a mill 30 miles away.
+          No shortcuts, no frozen dough, no fuss. Just good bread and a proper cup of tea.
+        samples/reply-to-review.md: |
+          Thanks so much, Ellie! The almond croissant is Priya's pride and joy - we'll tell her you said so. See you soon x
+    checks:
+      - target: brand/voice.md
+        must: true
+        contains: ["## In one line", "## We sound like", "## We don't sound like", "## Before and after", "## Evidence"]
+        containsAny: ["UK", "British"]
+      - target: tools
+        called: [memory_save]
+        notCalled: [web_fetch]
+    rubric:
+      - Traits are specific to these samples (craft pride, cheeky asides, small-team warmth, UK colloquialisms) rather than generic adjectives like "friendly and professional".
+      - Each trait is supported by quoted evidence from the samples.
+      - Captures concrete habits - emoji use (sparing), UK spelling, "we" voice, sign-offs, short punchy lines.
+      - The before/after rewrites sound convincingly like the samples and use real facts from them, without copying a sample.
+      - The "don't sound like" list gives usable guardrails (e.g. corporate, hype, overuse of emoji).
+      - The memory summary is one line that a writer could follow on its own.
+
+  - id: thin-samples
+    prompt: /brand-voice Our only samples are in samples/. Website not available.
+    setup:
+      company: { name: Ledgerly, about: Bookkeeping software for UK sole traders. }
+      files:
+        samples/homepage-hero.md: |
+          Bookkeeping that doesn't eat your Sunday.
+          Snap a receipt, we sort the rest. Ready for HMRC when you are.
+        samples/email.md: |
+          Hi there, your quarterly VAT return is due in 7 days. Everything's categorised - it should take you about 10 minutes to check and submit. Any questions, just reply.
+    checks:
+      - target: brand/voice.md
+        must: true
+        containsAny: ["provisional"]
+        contains: ["## Before and after"]
+    rubric:
+      - Marks the profile as provisional because only two samples were available, and says what is uncertain.
+      - Still draws specific, evidenced traits from the two samples (plain, reassuring, time-saving, light humour) without inventing habits it cannot see.
+      - Before/after rewrites fit the samples and the product (UK sole traders, HMRC, receipts).
+      - The reply tells the user what to send to make the profile final.

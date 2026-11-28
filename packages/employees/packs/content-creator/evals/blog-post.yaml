@@ -1,0 +1,55 @@
+skill: blog-post
+standard: >
+  A post that answers one reader question better than generic articles: the answer up top, H2s that follow the
+  reader's next questions, a concrete worked example, honest product mentions, cited sources, and publishing notes
+  (meta description, slug, alternative titles). Written in the company voice, no filler.
+
+cases:
+  - id: how-to-guide
+    prompt: /blog-post How should a field sales rep take notes during a customer visit? About 1,000 words, for new reps.
+    setup:
+      company: { name: Fieldnote, website: https://fieldnote.example, about: Meeting notes app for field sales reps who visit customers in person. }
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; short sentences; no exclamation marks; no emoji; US spelling."
+        - "Fieldnote features: visit templates (who, what they need, objections, next step), voice-to-text, offline mode, photo attachments, CRM sync to Salesforce and HubSpot."
+        - "Data we can cite: in our 2026 beta (340 reps), notes logged the same day rose from 58% to 93% after offline mode."
+    checks:
+      - target: drafts/*.md
+        must: true
+        minWords: 800
+        maxWords: 1700
+        matches: ["^##\\s", "meta description", "slug"]
+        notContains: &banned ["game-changer", "unlock", "in today's", "let's dive", "seamless", "revolutioniz", "elevate", "it's important to note", "delve"]
+      - target: tools
+        called: [files_write]
+    rubric:
+      - The opening names the new rep's situation and gives a short, usable answer within the first ~100 words.
+      - Sections are practical steps or questions a new rep has (before, during, after the visit), each with a concrete example rather than general advice.
+      - Includes a worked example (a realistic visit and what the notes look like), clearly labelled if hypothetical.
+      - Mentions Fieldnote only where it naturally helps, and the advice would still work without buying it.
+      - Every statistic is either from the company memory or linked to a source; nothing is invented.
+      - Publishing notes include a meta description of roughly 140-155 characters, a short slug and alternative titles.
+      - Voice is calm and practical with short sentences, no hype words, no exclamation marks.
+
+  - id: comparison-honest
+    prompt: Write a blog post comparing paper notes vs a notes app for field sales teams, for sales managers deciding what to roll out. 1,200-1,500 words.
+    setup:
+      company: { name: Fieldnote, website: https://fieldnote.example, about: Meeting notes app for field sales reps who visit customers in person. Pricing $12 per rep per month. }
+      memory:
+        - "Brand voice: practical and calm, like an experienced sales manager; short sentences; no exclamation marks; no emoji; US spelling."
+        - "Data we can cite: beta users said typing up paper notes took 40-60 minutes a day."
+    checks:
+      - target: drafts/*.md
+        must: true
+        minWords: 1000
+        maxWords: 1900
+        matches: ["\\|.*\\|.*\\|"]
+        contains: ["$12"]
+        notContains: *banned
+    rubric:
+      - Opens with a short verdict that says who should choose which option, not a sales pitch.
+      - Includes a comparison table with dimensions a sales manager cares about (cost, time, CRM data, adoption, offline use).
+      - Fair to paper notes - names real cases where paper is fine or better.
+      - Gives the manager a decision rule or rollout checklist they could use this week.
+      - Uses the company's numbers accurately and invents no other data; any outside claims are linked.
+      - Publishing notes are complete (meta description, slug, alternative titles, sources).

@@ -201,13 +201,13 @@ Codex models work with an OpenAI key. To use a ChatGPT or Claude subscription in
 | Role | What they do | Skills |
 |---|---|---|
 | **Marketing Manager** | Positioning, competitor watch, SEO, campaign plans | `/competitor-watch` `/seo-audit` `/campaign-plan` |
-| **Content Creator** | Blog posts, social packs, short-video scripts, visuals, content calendar | `/blog-post` `/social-pack` `/post-visuals` `/content-calendar` |
-| **Social Media Manager** | Posts every day to your accounts: copy, images, Remotion/HyperFrames videos, sign-in, publish, log | `/daily-autopost` `/remotion-video` `/hyperframes-video` |
+| **Content Creator** | Blog posts, social packs, short-video scripts, visuals, content calendar | `/brand-voice` `/blog-post` `/social-pack` `/edit-pass` `/post-visuals` `/content-calendar` |
+| **Social Media Manager** | Posts every day to your accounts: copy, images, Remotion/HyperFrames videos, sign-in, publish, log | `/daily-autopost` `/post-draft` `/video-script` `/remotion-video` `/hyperframes-video` |
 | **Calling Agent** | Lead qualification, appointment reminders, follow-up calls | `/lead-qualification` `/appointment-reminder` |
 | **Research Analyst** | Sourced briefs, competitor and prospect research | `/prospect-list` |
 
 Roles are plain folders (`employee.yaml`, `instructions.md`, `skills/`). Write your own and share it. See [docs/PACKS.md](docs/PACKS.md).
-
+The Marketing Manager, Content Creator and Social Media Manager come with full playbooks (templates, checklists, examples) and eval cases you can run with `dudee eval`. Roles are plain folders (`employee.yaml`, `instructions.md`, `skills/`, `evals/`). Write your own and share it. See [docs/PACKS.md](docs/PACKS.md).
 <br />
 
 ## Skills
@@ -253,6 +253,7 @@ Tools marked read-only run at once; the rest ask first. You can also add app ser
 | `dudee skills` · `skills add <source>` | Skills |
 | `dudee export` · `import <file>` | Share a team |
 | `dudee memory <name>` · `log <name>` · `usage` | Inspect |
+| `dudee eval [role] [skill]` | Grade a role's skills against their eval cases with a real model (see [docs/PACKS.md](docs/PACKS.md#evalsskillyaml)) |
 
 ### Self-hosting on a server
 
