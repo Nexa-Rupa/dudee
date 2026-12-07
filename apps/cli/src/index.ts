@@ -531,7 +531,8 @@ program
   .description("Give an employee one task and print the result")
   .action(async (name, words: string[]) => {
     ensureInit();
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    // Without a terminal (scripts, cron, CI) nobody can answer a prompt: actions that need approval are declined instead.
+    const rl = process.stdin.isTTY ? readline.createInterface({ input: process.stdin, output: process.stdout }) : undefined;
     const runtime = makeRuntime(rl);
     out.attach(runtime);
     try {
@@ -542,7 +543,7 @@ program
       console.error(red(errorText(err)));
       process.exitCode = 1;
     }
-    rl.close();
+    rl?.close();
     await runtime.close();
   });
 
